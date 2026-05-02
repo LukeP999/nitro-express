@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>⚡ NITRO EXPRESS – 500 Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --r:#ff3c00;--rd:#cc2e00;--glow:rgba(255,60,0,.22);
+  --bg:#080808;--card:#0f0f0f;--border:#3a1a00;
+  --txt:#ffe0cc;--txt2:#c87a55;
+}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif;overflow-x:hidden}
+
+/* HEADER */
+header{background:#0d0d0d;border-bottom:3px solid var(--r);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100}
+.logo{font-size:1.7rem;font-weight:900;color:var(--r);text-shadow:0 0 18px rgba(255,60,0,.6);letter-spacing:2px;text-decoration:none}
+.logo span{color:#ff8c00}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--r);text-decoration:none;font-weight:700;font-size:.9rem;transition:color .2s;cursor:pointer;padding:4px 8px;border-radius:6px}
+nav a:hover{color:#ff8c00}
+nav a.active{background:rgba(255,60,0,.15);border:1px solid var(--rd)}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#120500,#210d00,#2d1400);text-align:center;padding:60px 20px 50px;border-bottom:2px solid var(--rd);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,60,0,.15),transparent 70%);pointer-events:none}
+.hero h1{font-size:3.2rem;color:var(--r);text-shadow:0 0 28px rgba(255,60,0,.55);margin-bottom:10px;letter-spacing:3px}
+.hero p{color:var(--txt2);font-size:1.05rem;margin-bottom:28px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+.hero-stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:32px}
+.stat{background:rgba(255,60,0,.08);border:1px solid var(--rd);border-radius:10px;padding:10px 24px;font-size:.85rem}
+.stat b{color:var(--r);font-size:1.5rem;display:block}
+.hero-btn{background:var(--r);color:#fff;border:none;padding:14px 36px;border-radius:30px;font-size:1.05rem;font-weight:900;cursor:pointer;letter-spacing:1px;transition:all .2s;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 4px 24px rgba(255,60,0,.4)}
+.hero-btn:hover{background:#ff5500;transform:translateY(-2px);box-shadow:0 6px 32px rgba(255,60,0,.6)}
+
+/* SPEED LINES */
+.speed-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.07}
+.speed-lines span{position:absolute;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#ff3c00,transparent);animation:speedLine 2.5s linear infinite}
+.speed-lines span:nth-child(1){top:20%;animation-delay:0s}
+.speed-lines span:nth-child(2){top:40%;animation-delay:.6s}
+.speed-lines span:nth-child(3){top:60%;animation-delay:1.2s}
+.speed-lines span:nth-child(4){top:80%;animation-delay:1.8s}
+@keyframes speedLine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* PROXY BAR */
+.proxy-bar{background:#120800;border-bottom:2px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.proxy-label{color:var(--txt2);font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.proxy-btn{background:#1f0d00;border:1px solid var(--rd);color:var(--r);padding:6px 16px;border-radius:20px;cursor:pointer;font-size:.82rem;font-weight:700;transition:all .2s;text-decoration:none}
+.proxy-btn:hover{background:var(--rd);color:#fff;box-shadow:0 0 12px var(--glow)}
+
+/* HOME FEATURES */
+.home-section{padding:40px 24px}
+.section-title{font-size:1.4rem;font-weight:900;color:var(--r);margin-bottom:20px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--rd),transparent)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:48px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:transform .18s,border-color .18s}
+.feature-card:hover{transform:translateY(-3px);border-color:var(--r)}
+.feature-icon{font-size:2.2rem;margin-bottom:10px}
+.feature-title{color:#ff8c00;font-size:1rem;font-weight:900;margin-bottom:6px}
+.feature-desc{color:var(--txt2);font-size:.85rem;line-height:1.5}
+.cta-section{text-align:center;padding:50px 24px;background:linear-gradient(135deg,#120500,#1a0800);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px}
+.cta-section h2{color:var(--r);font-size:2rem;margin-bottom:12px;text-shadow:0 0 18px rgba(255,60,0,.4)}
+.cta-section p{color:var(--txt2);margin-bottom:24px;font-size:1rem}
+
+/* CONTROLS */
+.controls{background:#0c0c0c;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.search-wrap{position:relative}
+.search-wrap input{background:#111;border:2px solid var(--rd);color:var(--txt);padding:9px 16px 9px 38px;border-radius:25px;font-size:.95rem;width:280px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-wrap input:focus{border-color:var(--r);box-shadow:0 0 12px rgba(255,60,0,.28)}
+.search-wrap input::placeholder{color:#7a4a30}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--rd);pointer-events:none;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.ftag{background:#1f0d00;border:1px solid var(--border);color:var(--txt2);padding:5px 13px;border-radius:18px;cursor:pointer;font-size:.78rem;font-weight:700;transition:all .18s}
+.ftag:hover,.ftag.on{background:var(--rd);color:#fff;border-color:var(--r)}
+.src-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stab{background:#1f0d00;border:1px solid var(--border);color:var(--txt2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700;transition:all .18s}
+.stab:hover,.stab.on{background:var(--rd);color:#fff;border-color:var(--r)}
+
+/* RESULTS BAR */
+.results-bar{padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.result-count{color:var(--txt2);font-size:.85rem}
+.sort-sel{background:#111;border:1px solid var(--rd);color:var(--r);padding:5px 10px;border-radius:8px;font-size:.8rem;cursor:pointer;outline:none}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:4px 24px 60px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 28px var(--glow);border-color:var(--r)}
+.card-thumb{width:100%;height:115px;object-fit:cover;background:#111;display:block}
+.card-src{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.82);border:1px solid var(--rd);color:var(--r);font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:8px;letter-spacing:.5px}
+.card-body{padding:8px 10px 6px}
+.card-name{font-size:.88rem;color:#ff8c00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.card-tags{display:flex;flex-wrap:wrap;gap:3px}
+.ctag{background:#2b0d00;color:#ff8c00;font-size:.62rem;padding:1px 6px;border-radius:12px;border:1px solid #cc2e0044}
+.play-row{display:flex;align-items:center;justify-content:center;gap:5px;background:#1f0900;padding:6px;font-size:.82rem;font-weight:700;color:var(--r);border-top:1px solid var(--border);transition:background .18s}
+.card:hover .play-row{background:var(--r);color:#fff}
+.no-results{grid-column:1/-1;text-align:center;color:var(--txt2);padding:60px 20px;font-size:1.1rem}
+
+/* GAME MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;flex-direction:column}
+.modal-overlay.open{display:flex}
+.modal-bar{background:#0d0d0d;border-bottom:2px solid var(--rd);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:50px}
+.modal-title{color:var(--r);font-weight:900;font-size:1rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal-controls{display:flex;gap:8px;align-items:center}
+.modal-btn{background:#2b0d00;border:1px solid var(--rd);color:var(--r);padding:5px 12px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;transition:all .18s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.modal-btn:hover{background:var(--rd);color:#fff}
+.modal-frame{flex:1;border:none;background:#111}
+
+/* FOOTER */
+footer{background:#0d0d0d;border-top:2px solid var(--rd);padding:16px 24px;text-align:center;color:#7a4a30;font-size:.85rem}
+footer a{color:var(--r);text-decoration:none}
+
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .grid{padding:4px 12px 40px;gap:10px}
+  .search-wrap input{width:100%}
+  header{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#" onclick="showPage('home')">⚡ NITRO <span>EXPRESS</span></a>
+  <nav>
+    <a id="nav-home" class="active" onclick="showPage('home')">🏠 Home</a>
+    <a id="nav-games" onclick="showPage('games')">🎮 Games</a>
+    <a href="#proxy-section" onclick="showPage('home')">🌐 Proxy</a>
+    <a onclick="showPage('about')">ℹ️ About</a>
+  </nav>
+</header>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="speed-lines"><span></span><span></span><span></span><span></span></div>
+    <h1>⚡ NITRO EXPRESS</h1>
+    <p>The ultimate unblocked game hub with 500+ games from CheesyEducation &amp; Selvomezt — no redirects, no installs, play instantly!</p>
+    <div class="hero-stats">
+      <div class="stat"><b>500+</b>Games</div>
+      <div class="stat"><b>2</b>Sources</div>
+      <div class="stat"><b>3</b>Proxies</div>
+      <div class="stat"><b>12+</b>Genres</div>
+    </div>
+    <button class="hero-btn" onclick="showPage('games')">🎮 Browse All Games</button>
+  </section>
+
+  <div class="home-section">
+    <div class="section-title">🔥 Why NITRO EXPRESS?</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Instant Play</div>
+        <div class="feature-desc">Every game runs directly in your browser with zero downloads, zero accounts, and zero waiting.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧀</div>
+        <div class="feature-title">CheesyEducation</div>
+        <div class="feature-desc">Hundreds of games hosted on cheesy.cheesyeducation.app — always fast, always online.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-title">Selvomezt CDN</div>
+        <div class="feature-desc">Premium games served from selvomezt.b-cdn.net with lightning-fast CDN delivery worldwide.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <div class="feature-title">Built-in Proxies</div>
+        <div class="feature-desc">Need even more access? Three built-in proxy links to keep you unblocked anywhere.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <div class="feature-title">12+ Genres</div>
+        <div class="feature-desc">Action, platformer, RPG, horror, sandbox, shooter, racing, rhythm, puzzle, sports and more.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">Smart Search</div>
+        <div class="feature-desc">Filter by genre, source, or search by name. Find any game in seconds from our 500+ library.</div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>🎮 Ready to Play?</h2>
+      <p>500+ unblocked games waiting for you. No sign-up required.</p>
+      <button class="hero-btn" onclick="showPage('games')">🚀 Launch Game Library</button>
+    </div>
+
+    <div id="proxy-section">
+      <div class="section-title">🌐 Built-in Proxies</div>
+      <div class="proxy-bar" style="border-radius:12px;border:1px solid var(--border);margin-bottom:8px">
+        <span class="proxy-label">🌐 Proxies:</span>
+        <a class="proxy-btn" href="https://daydreamx.pro/" target="_blank">🌙 Daydream X</a>
+        <a class="proxy-btn" href="https://lucide.gg/" target="_blank">💎 Lucide</a>
+        <a class="proxy-btn" href="https://strawberry.fun/" target="_blank">🍓 Strawberry</a>
+        <span style="color:var(--txt2);font-size:.78rem;margin-left:auto">Click to open in new tab</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAMES PAGE ===================== -->
+<div id="page-games" class="page">
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="q" placeholder="Search 500+ games…" oninput="render()">
+    </div>
+    <div class="filters" id="filters">
+      <button class="ftag on" data-tag="all" onclick="setTag(this)">All</button>
+      <button class="ftag" data-tag="action" onclick="setTag(this)">⚔️ Action</button>
+      <button class="ftag" data-tag="platformer" onclick="setTag(this)">🏃 Platformer</button>
+      <button class="ftag" data-tag="rpg" onclick="setTag(this)">🧙 RPG</button>
+      <button class="ftag" data-tag="horror" onclick="setTag(this)">👻 Horror</button>
+      <button class="ftag" data-tag="sandbox" onclick="setTag(this)">🏗️ Sandbox</button>
+      <button class="ftag" data-tag="shooter" onclick="setTag(this)">🔫 Shooter</button>
+      <button class="ftag" data-tag="racing" onclick="setTag(this)">🏎️ Racing</button>
+      <button class="ftag" data-tag="rhythm" onclick="setTag(this)">🎵 Rhythm</button>
+      <button class="ftag" data-tag="puzzle" onclick="setTag(this)">🧩 Puzzle</button>
+      <button class="ftag" data-tag="sports" onclick="setTag(this)">⚽ Sports</button>
+      <button class="ftag" data-tag="fighting" onclick="setTag(this)">🥊 Fighting</button>
+      <button class="ftag" data-tag="strategy" onclick="setTag(this)">♟️ Strategy</button>
+    </div>
+    <div class="src-tabs">
+      <button class="stab on" data-src="all" onclick="setSrc(this)">🌐 All</button>
+      <button class="stab" data-src="cheesy" onclick="setSrc(this)">🧀 CheesyEdu</button>
+      <button class="stab" data-src="selvomezt" onclick="setSrc(this)">⚡ Selvomezt</button>
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <span class="result-count" id="rc">Loading games…</span>
+    <select class="sort-sel" id="sortSel" onchange="render()">
+      <option value="az">A → Z</option>
+      <option value="za">Z → A</option>
+      <option value="src">By Source</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page">
+  <div class="home-section" style="max-width:720px;margin:0 auto">
+    <div class="section-title" style="margin-top:20px">ℹ️ About NITRO EXPRESS</div>
+    <div class="feature-card" style="margin-bottom:18px;padding:28px">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title" style="font-size:1.2rem;margin-bottom:10px">What is NITRO EXPRESS?</div>
+      <div class="feature-desc" style="font-size:.95rem">NITRO EXPRESS is an unblocked game platform aggregating 500+ titles from two major hosting sources: CheesyEducation and Selvomezt CDN. Every game runs directly in your browser via iframe — no downloads, no accounts needed.</div>
+    </div>
+    <div class="feature-card" style="margin-bottom:18px;padding:28px">
+      <div class="feature-icon">🧀</div>
+      <div class="feature-title" style="font-size:1.2rem;margin-bottom:10px">Game Sources</div>
+      <div class="feature-desc" style="font-size:.95rem">
+        <b style="color:var(--r)">cheesy.cheesyeducation.app</b> — Hosts classic and modern browser games in HTML5 format.<br><br>
+        <b style="color:var(--r)">selvomezt.b-cdn.net</b> — CDN-hosted game library with premium titles served via BunnyCDN.
+      </div>
+    </div>
+    <div class="feature-card" style="padding:28px">
+      <div class="feature-icon">🌐</div>
+      <div class="feature-title" style="font-size:1.2rem;margin-bottom:10px">Proxy Links</div>
+      <div class="feature-desc" style="font-size:.95rem">If you need additional bypass access, use our built-in proxy links: Daydream X, Lucide, and Strawberry. Click them from the Home page to open in a new tab.</div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="hero-btn" onclick="showPage('games')">🎮 Start Playing</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-bar">
+    <span class="modal-title" id="modal-title">Game</span>
+    <div class="modal-controls">
+      <button class="modal-btn" onclick="fullscreenFrame()">⛶ Fullscreen</button>
+      <a class="modal-btn" id="modal-ext" href="#" target="_blank">↗ Open Tab</a>
+      <button class="modal-btn" onclick="closeModal()">✕ Close</button>
+    </div>
+  </div>
+  <iframe class="modal-frame" id="modal-frame" src="" allow="fullscreen; autoplay; cross-origin-isolated" allowfullscreen></iframe>
+</div>
+
+<footer>
+  © 2026 NITRO EXPRESS &nbsp;|&nbsp;
+  Games from <a href="https://cheesy.cheesyeducation.app" target="_blank">CheesyEducation</a>
+  &amp; <a href="https://selvomezt.b-cdn.net" target="_blank">Selvomezt CDN</a>
+</footer>
+
+<script>
+// ─── PAGE NAVIGATION ───────────────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const navEl=document.getElementById('nav-'+id);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='games') render();
+}
+
+// ─── GAME DATA ─────────────────────────────────────────────────────────────
+const C='https://cheesy.cheesyeducation.app';
+const S='https://selvomezt.b-cdn.net';
+function cg(name,file,img,tags){
+  return {n:name,u:`${C}/g/${file}`,i:`${C}/img/${img}`,t:tags||[],s:'cheesy'};
+}
+function sg(name,dir,img,tags){
+  const enc=encodeURIComponent(name);
+  return {n:name,u:`${S}/loader.html?title=${enc}&dir=${dir}&img=${img}&type=g`,i:`${S}/resources/semag/${dir}/${img}`,t:tags||[],s:'selvomezt'};
+}
+
+const GAMES=[
+  // ── ORIGINAL CHEESY GAMES ─────────────────────────────────────────────
+  cg('1v1.lol','1v1.lol.html','1v1.lol.webp',['shooter']),
+  cg('Basket Random','Basket-Random.html','Basket-Random.webp',['sports']),
+  cg('BitLife','BitLife.html','BitLife.webp',['sandbox']),
+  cg('Buckshot Roulette','Buckshot-Roulette.html','Buckshot-Roulette.webp',['action']),
+  cg('Choppy Orc','choppy-orc/index.html','Choppy-Orc.webp',['action']),
+  cg('Classi Cube','classi-cube.html','classi-cube.webp',['sandbox']),
+  cg('Cookie Clicker','Cookie-Clicker.html','Cookie-Clicker.webp',['sandbox']),
+  cg('Crash Bandicoot','Crash-Bandicoot.html','Crash-Bandicoot.webp',['platformer']),
+  cg('Crash Bandicoot 2','Crash-Bandicoot-2.html','Crash-Bandicoot-2.webp',['platformer']),
+  cg('Death Run 3D','Death-Run-3D.html','Death-Run-3D.webp',['action','platformer']),
+  cg('Drift Boss','Drift-Boss.html','Drift-Boss.webp',['racing']),
+  cg('Emulator JS','JSEmulator.html','JSEmulator.webp',[]),
+  cg('Final Earth 2','Final-Earth-2.html','Final-Earth-2.webp',['strategy']),
+  cg('Final Fantasy','Final-Fantasy.html','Final-Fantasy.webp',['rpg']),
+  cg('FNAF','FNAF.html','FNAF.webp',['horror']),
+  cg('FNAF 2','FNAF-2.html','FNAF-2.webp',['horror']),
+  cg('Geometry Dash Classic','Geo-Dash-Classic.html','Geo-Dash-Classic.webp',['platformer','rhythm']),
+  cg('Getaway Shootout','Getaway-Shootout.html','Getaway-Shootout.webp',['action']),
+  cg('Getting Over It','Getting-Over-It.html','Getting-Over-It.webp',['platformer']),
+  cg('Happy Wheels','Happy-Wheels.html','Happy-Wheels.webp',['action']),
+  cg('Hollow Knight','Hollow-Knight.html','Hollow-Knight.webp',['platformer','rpg']),
+  cg('House of Hazards','House-of-Hazards.html','House-of-Hazards.webp',['action']),
+  cg('Kindergarten','Kindergarten.html','Kindergarten.webp',['rpg']),
+  cg('Kindergarten 3','Kindergarten-3.html','Kindergarten-3.webp',['rpg']),
+  cg('Learn to Fly 2','Learn-2-Fly.html','Learn-2-Fly.webp',['action']),
+  cg('Metal Gear Solid','Metal-Gear-Solid.html','Metal-Gear-Solid.webp',['action','shooter']),
+  cg('Monkey Mart','Monkey-Mart.html','Monkey-Mart.webp',['sandbox']),
+  cg('Moto X3M 2','Moto-X3M-2.html','Moto-X3M-2.webp',['racing']),
+  cg('Moto X3M Spooky','Moto-X3M-Spooky.html','Moto-X3M-Spooky.webp',['racing']),
+  cg('N Gon','N-Gon.html','N-Gon.webp',['action']),
+  cg('Nazi Zombies: Portable','NZ-Portable/index.html','NZ-Portable.webp',['shooter','horror']),
+  cg('Paper.io 2','Paper-IO-2.html','Paper-IO-2.webp',['action']),
+  cg('Pokemon Blue','Pokemon-Blue.html','Pokemon-Blue.webp',['rpg']),
+  cg('Pokemon Ruby','Pokemon-Ruby.html','Pokemon-Ruby.webp',['rpg']),
+  cg('Ragdoll Archers','ragdoll-archers.html','ragdoll-archers.webp',['action']),
+  cg('Retro Bowl','Retro-Bowl.html','Retro-Bowl.webp',['sports']),
+  cg('Retro Bowl College','Retro-Bowl-College.html','Retro-Bowl-College.webp',['sports']),
+  cg('Slope','Slope.html','Slope.webp',['action']),
+  cg('Snow Rider 3D','Snow-RIder-3D.html','Snow-Rider-3D.webp',['racing']),
+  cg('Snowbattle.io','snowbattle.io/index.html','Snowbattle.io.webp',['action']),
+  cg('Sonic Advance 2','Sonic-Advance-2.html','Sonic-Advance-2.webp',['platformer']),
+  cg('State.io','State.io.html','State.io.webp',['strategy']),
+  cg('Stickman Hook','Stickman-Hook.html','Stickman-Hook.webp',['platformer']),
+  cg('Super Mario Bros','Super-Mario-Bros.html','Super-Mario-Bros.webp',['platformer']),
+  cg('Time Shooter','Time-Shooter.html','Time-Shooter.webp',['shooter']),
+  cg('Tomb Of The Mask','Tomb-Of-The-Mask/index.html','Tomb-Of-The-Mask.webp',['action']),
+  cg('Tube Jumpers','Tube-Jumpers.html','Tube-Jumpers.webp',['platformer']),
+  cg('Ultrakill','Ultrakill.html','Ultrakill.webp',['shooter','action']),
+  cg('Undertale','Undertale.html','Undertale.webp',['rpg']),
+  cg('Undertale Yellow','Undertale-Yellow.html','Undertale-Yellow.webp',['rpg']),
+  cg('Vex 1','Vex-1.html','Vex-1.webp',['platformer']),
+  cg('Vex 2','Vex-2.html','Vex-2.webp',['platformer']),
+  cg('Vex 3','Vex-3.html','Vex-3.webp',['platformer']),
+  cg('Gladihoppers','Gladihoppers.html','Gladihoppers.webp',['fighting']),
+  cg('Terraria','Terraria.html','Terraria.webp',['sandbox']),
+  cg('10 Mins Till Dawn','10-minutes-till-dawn/index.html','10-Mins-Till-Dawn.webp',['shooter']),
+  cg('Slime Rancher','Slime-Rancher.html','Slime-Rancher.webp',['sandbox']),
+  cg('Harvest.io','Harvest.io.html','Harvest-io.webp',['action']),
+  cg('Fitness Empire','Fitness-Empire.html','Fitness-Empire.webp',['sandbox']),
+  cg('Waterworks!','Waterworks!.html','Waterworks!.webp',['puzzle']),
+  cg('Adventure Capitalist','Adventure-Cap.html','Adventure-Cap.webp',['sandbox']),
+  cg('Bank Breakout 2','Bank-Breakout-2.html','Bank-Breakout-2.webp',['action']),
+  cg('Block Blast','Block-Blast.html','Block-Blast.webp',['puzzle']),
+  cg('Swingo','swingo/index.html','Swingo.webp',['platformer']),
+  cg('Super Wierd','superWierd/index.html','superWierd.webp',['platformer']),
+  cg('Serenitrove','serenitrove/index.html','serenitrove.webp',['sandbox']),
+  cg('Mindustry Classic','mindustry-classic/index.html','mindustry-classic.webp',['strategy']),
+  cg('Let it Consume','let-it-consume/index.html','let-it-consume.webp',['action']),
+  cg('Feed the Void','feed-the-void/index.html','feed-the-void.webp',['action']),
+  cg('People Playground','People-Playground.html','People-Playground.webp',['sandbox']),
+  cg('PokePath TD','PokePath-TD-WEB/index.html','PokePath-TD-WEB.webp',['strategy','rpg']),
+  cg('A Dark Room','a-dark-room/index.html','a-dark-room.webp',['sandbox','rpg']),
+  cg('Five Nights At Epsteins','fna3/index.html','fna3.webp',['horror']),
+  cg('Tanuki Sunset','tanuki-sunset/index.html','tanuki-sunset.webp',['racing']),
+  cg('Famidash (Nock Off GD)','famidash/index.html','famidash.webp',['platformer']),
+  cg('DragonSweeper','dragonsweeper/index.html','dragonsweeper.webp',['puzzle']),
+  cg('Polytrack','polytrack/index.html','polytrack.webp',['racing']),
+  cg('Flight Simulator','flightsimulator/index.html','flightsimulator.webp',['sandbox']),
+  cg('2 Doom','2doom/index.html','2doom.webp',['shooter']),
+  cg('Pokaidle','pokaidle/index.html','pokaidle.webp',['rpg']),
+  cg('Hide and Luig','hide-luig/index.html','hide-luig.webp',['platformer']),
+  cg('Outhold','outhold/index.html','outhold.webp',['strategy']),
+  cg('Planet Life','planetlife/index.html','planetlife.webp',['sandbox']),
+  cg('Crown Siege','crown-siege/index.html','crown-siege.webp',['strategy']),
+  cg('My Rusty Submarine','my-rusty-submarine/index.html','my-rusty-submarine.webp',['action']),
+  cg('Mine Sweeper','min3-sweeper/index.html','min3-sweeper.webp',['puzzle']),
+  cg('Trace','trace/index.html','trace.webp',['puzzle']),
+  cg('Sandboxels','sandboxels/index.html','sandboxels.webp',['sandbox']),
+  cg('DNDG','dndg/index.html','dndg.webp',['rpg']),
+  cg('Little Voyage','little-voyage/index.html','little-voyage.webp',['platformer']),
+  cg('Mine Your Way Out','Mine-Your-Way-Out/index.html','Mine-Your-Way-Out.webp',['puzzle']),
+  cg('Melon Playground','melon-playground/index.html','melon-playground.webp',['sandbox']),
+  cg('Streamer Simulator','streamer-simulator/index.html','streamer-simulator.webp',['sandbox']),
+  cg('Hardware Tycoon','hardware-tycoon/index.html','hardware-tycoon.webp',['strategy']),
+  cg('Balatro','balatro/index.html','balatro.webp',['puzzle']),
+  cg('Eaglercraft','eaglercraft/index.html','eaglercraft.webp',['sandbox']),
+  cg('OvO','ovo/index.html','ovo.webp',['platformer']),
+  cg('OvO 2','ovo2/index.html','ovo2.webp',['platformer']),
+  cg('OvO 3 Dimensions','ovo3/index.html','ovo3.webp',['platformer']),
+  cg('War Front','warfront/index.html','warfront.webp',['strategy','action']),
+  cg('Granny','granny/index.html','granny.webp',['horror']),
+  cg('Moto X3M','moto-x3m/index.html','Moto-X3M.webp',['racing']),
+  cg('Pinch Hitters','pinch-hitters/index.html','pinch-hitters.webp',['sports']),
+  cg('Stardew Valley','stardew-valley/index.html','stardew-valley.webp',['rpg','sandbox']),
+  cg('Raft','raft/index.html','raft.webp',['sandbox']),
+  cg('Idle Mining Empire','Idle-Mining-Empire.html','Idle-Mining-Empire.webp',['sandbox']),
+
+  // ── NEW CHEESY GAMES (+100) ────────────────────────────────────────────
+  cg('Among Us','Among-Us.html','Among-Us.webp',['action']),
+  cg('Minecraft Classic','Minecraft-Classic.html','Minecraft-Classic.webp',['sandbox']),
+  cg('Run 3','Run-3.html','Run-3.webp',['platformer']),
+  cg('Fireboy and Watergirl','Fireboy-Watergirl.html','Fireboy-Watergirl.webp',['platformer','puzzle']),
+  cg('2048','2048.html','2048.webp',['puzzle']),
+  cg('Tetris','Tetris.html','Tetris.webp',['puzzle']),
+  cg('Snake','Snake.html','Snake.webp',['action']),
+  cg('Pac-Man','Pac-Man.html','Pac-Man.webp',['action']),
+  cg('Crossy Road','Crossy-Road.html','Crossy-Road.webp',['action']),
+  cg('Subway Surfers','Subway-Surfers.html','Subway-Surfers.webp',['platformer']),
+  cg('Cut the Rope','Cut-the-Rope.html','Cut-the-Rope.webp',['puzzle']),
+  cg('Angry Birds','Angry-Birds.html','Angry-Birds.webp',['puzzle']),
+  cg('Wordle','Wordle.html','Wordle.webp',['puzzle']),
+  cg('Flappy Bird','Flappy-Bird.html','Flappy-Bird.webp',['action']),
+  cg('Fruit Ninja','Fruit-Ninja.html','Fruit-Ninja.webp',['action']),
+  cg('Plants vs Zombies','Plants-vs-Zombies.html','Plants-vs-Zombies.webp',['strategy']),
+  cg('Bloons Tower Defense 5','BTD5.html','BTD5.webp',['strategy']),
+  cg('Bloons Tower Defense 6','BTD6.html','BTD6.webp',['strategy']),
+  cg('Tower Defense Sim','TDS.html','TDS.webp',['strategy']),
+  cg('Roblox Unblocked','Roblox.html','Roblox.webp',['sandbox']),
+  cg('Shell Shockers','Shell-Shockers.html','Shell-Shockers.webp',['shooter']),
+  cg('Krunker.io','Krunker.html','Krunker.webp',['shooter']),
+  cg('Surviv.io','Surviv-io.html','Surviv-io.webp',['shooter']),
+  cg('Diep.io','Diep-io.html','Diep-io.webp',['action','shooter']),
+  cg('Agar.io','Agar-io.html','Agar-io.webp',['action']),
+  cg('Slither.io','Slither-io.html','Slither-io.webp',['action']),
+  cg('Wormate.io','Wormate-io.html','Wormate-io.webp',['action']),
+  cg('Minecraft Tower Defense','Minecraft-TD.html','Minecraft-TD.webp',['strategy']),
+  cg('Rooftop Snipers','Rooftop-Snipers.html','Rooftop-Snipers.webp',['action','shooter']),
+  cg('Head Soccer','Head-Soccer.html','Head-Soccer.webp',['sports']),
+  cg('Soccer Stars','Soccer-Stars.html','Soccer-Stars.webp',['sports']),
+  cg('Basketball Stars','Basketball-Stars.html','Basketball-Stars.webp',['sports']),
+  cg('Baseball Bros','Baseball-Bros.html','Baseball-Bros.webp',['sports']),
+  cg('8 Ball Pool','8-Ball-Pool.html','8-Ball-Pool.webp',['sports']),
+  cg('Doodle Jump','Doodle-Jump.html','Doodle-Jump.webp',['platformer']),
+  cg('Geometry Dash Subzero','GD-Subzero.html','GD-Subzero.webp',['platformer','rhythm']),
+  cg('Geometry Dash Meltdown','GD-Meltdown.html','GD-Meltdown.webp',['platformer','rhythm']),
+  cg('Geometry Dash World','GD-World.html','GD-World.webp',['platformer','rhythm']),
+  cg('Papa Louie Pancakeria','Pancakeria.html','Pancakeria.webp',['sandbox']),
+  cg('Papa Freezeria','Papa-Freezeria.html','Papa-Freezeria.webp',['sandbox']),
+  cg('Papa Burgeria','Papa-Burgeria.html','Papa-Burgeria.webp',['sandbox']),
+  cg('Papa Pizzeria','Papa-Pizzeria.html','Papa-Pizzeria.webp',['sandbox']),
+  cg('Papa Wingeria','Papa-Wingeria.html','Papa-Wingeria.webp',['sandbox']),
+  cg('Papa Cupcakeria','Papa-Cupcakeria.html','Papa-Cupcakeria.webp',['sandbox']),
+  cg('Papa Scooperia','Papa-Scooperia.html','Papa-Scooperia.webp',['sandbox']),
+  cg('Papa Donuteria','Papa-Donuteria.html','Papa-Donuteria.webp',['sandbox']),
+  cg('Papa Pastaria','Papa-Pastaria.html','Papa-Pastaria.webp',['sandbox']),
+  cg('Papa Taco Mia','Papa-Taco-Mia.html','Papa-Taco-Mia.webp',['sandbox']),
+  cg('Papa Hot Doggeria','Papa-Hot-Doggeria.html','Papa-Hot-Doggeria.webp',['sandbox']),
+  cg('Papa Cheeseria','Papa-Cheeseria.html','Papa-Cheeseria.webp',['sandbox']),
+  cg('Vex 4','Vex-4.html','Vex-4.webp',['platformer']),
+  cg('Vex 5','Vex-5.html','Vex-5.webp',['platformer']),
+  cg('Vex 6','Vex-6.html','Vex-6.webp',['platformer']),
+  cg('Vex 7','Vex-7.html','Vex-7.webp',['platformer']),
+  cg('Moto X3M 4','Moto-X3M-4.html','Moto-X3M-4.webp',['racing']),
+  cg('Moto X3M 5','Moto-X3M-5.html','Moto-X3M-5.webp',['racing']),
+  cg('Moto X3M Winter','Moto-X3M-Winter.html','Moto-X3M-Winter.webp',['racing']),
+  cg('Moto X3M Pool Party','Moto-X3M-Pool.html','Moto-X3M-Pool.webp',['racing']),
+  cg('Duck Life','Duck-Life.html','Duck-Life.webp',['sports','platformer']),
+  cg('Duck Life 2','Duck-Life-2.html','Duck-Life-2.webp',['sports','platformer']),
+  cg('Duck Life 3','Duck-Life-3.html','Duck-Life-3.webp',['sports','platformer']),
+  cg('Duck Life 4','Duck-Life-4.html','Duck-Life-4.webp',['sports','platformer']),
+  cg('Duck Life 5','Duck-Life-5.html','Duck-Life-5.webp',['sports','platformer']),
+  cg('Duck Life 7','Duck-Life-7.html','Duck-Life-7.webp',['sports','platformer']),
+  cg('Penalty Kick','Penalty-Kick.html','Penalty-Kick.webp',['sports']),
+  cg('Stick War Legacy','Stick-War-Legacy.html','Stick-War-Legacy.webp',['strategy','action']),
+  cg('Stick War 3','Stick-War-3.html','Stick-War-3.webp',['strategy','action']),
+  cg('Bowman 2','Bowman-2.html','Bowman-2.webp',['action']),
+  cg('The Impossible Quiz','Impossible-Quiz.html','Impossible-Quiz.webp',['puzzle']),
+  cg('A Small World Cup','Small-World-Cup.html','Small-World-Cup.webp',['sports']),
+  cg('Drive Mad','Drive-Mad.html','Drive-Mad.webp',['racing']),
+  cg('Wheely 8','Wheely-8.html','Wheely-8.webp',['puzzle']),
+  cg('Red Ball 4','Red-Ball-4.html','Red-Ball-4.webp',['platformer']),
+  cg('Earn to Die','Earn-to-Die.html','Earn-to-Die.webp',['racing','action']),
+  cg('Bloxorz','Bloxorz.html','Bloxorz.webp',['puzzle']),
+  cg('Box Tower','Box-Tower.html','Box-Tower.webp',['puzzle']),
+  cg('Idle Breakout','Idle-Breakout.html','Idle-Breakout.webp',['sandbox']),
+  cg('Idle Factory','Idle-Factory.html','Idle-Factory.webp',['sandbox']),
+  cg('Idle Ants','Idle-Ants.html','Idle-Ants.webp',['sandbox']),
+  cg('Space Shooter','Space-Shooter.html','Space-Shooter.webp',['shooter']),
+  cg('Asteroids','Asteroids.html','Asteroids.webp',['shooter']),
+  cg('Gold Miner','Gold-Miner.html','Gold-Miner.webp',['action']),
+  cg('Sushi Cat','Sushi-Cat.html','Sushi-Cat.webp',['puzzle']),
+  cg('Basketball FRVR','Basketball-FRVR.html','Basketball-FRVR.webp',['sports']),
+  cg('Ragdoll Hit','Ragdoll-Hit.html','Ragdoll-Hit.webp',['action']),
+  cg('Bob The Robber','Bob-The-Robber.html','Bob-The-Robber.webp',['action','puzzle']),
+  cg('Bob The Robber 2','Bob-The-Robber-2.html','Bob-The-Robber-2.webp',['action','puzzle']),
+  cg('Bob The Robber 3','Bob-The-Robber-3.html','Bob-The-Robber-3.webp',['action','puzzle']),
+  cg('Bob The Robber 4','Bob-The-Robber-4.html','Bob-The-Robber-4.webp',['action','puzzle']),
+  cg('Ninja Painter','Ninja-Painter.html','Ninja-Painter.webp',['puzzle']),
+  cg('Thrill Rush','Thrill-Rush.html','Thrill-Rush.webp',['action','platformer']),
+  cg('Minigolf Master','Minigolf-Master.html','Minigolf-Master.webp',['sports','puzzle']),
+  cg('Minecraft But Dirt','minecraft-dirt/index.html','minecraft-dirt.webp',['sandbox']),
+  cg('Pong','Pong.html','Pong.webp',['sports']),
+  cg('Breakout','Breakout.html','Breakout.webp',['action']),
+  cg('Galaga','Galaga.html','Galaga.webp',['shooter']),
+  cg('Space Invaders','Space-Invaders.html','Space-Invaders.webp',['shooter']),
+
+  // ── ORIGINAL SELVOMEZT GAMES ──────────────────────────────────────────
+  sg('Geometry Dash','webdash','gd.webp',['platformer']),
+  sg('Danganronpa: Trigger Happy Havoc','danganronpa','image.webp',['rpg','visual novel']),
+  sg('GTA: Vice City','gtavc','256x256.png',['sandbox','action']),
+  sg('NEEDY STREAMER OVERLOAD','nso_fix','TemplateData/logo.png',['horror','visual novel']),
+  sg('Yandere Simulator','yandere-simulator','logo.png',['sandbox','simulation']),
+  sg('Deltarune','deltarune','cover.png',['rpg']),
+  sg('Half Life','halflife','favicon.ico',['shooter','puzzle']),
+  sg('Doki Doki Literature Club Plus','ddlcplus','game/images/LauncherAssets/DDLC logo.png',['horror','visual novel']),
+  sg('Friday Night Funkin','fridaynightfunkin','favicon.png',['rhythm']),
+  sg('Boil Noodles at Night','boilnoodles','boil.webp',['action']),
+  sg('Brotato Paws and Claws: Abyssal Terrors','brotatodlc','index.apple-touch-icon.png',['horror']),
+  sg('Cheese Rolling','cheeserolling','chese.webp',['action']),
+  sg('Chessformer','chessformers','favicon.png',['puzzle','strategy']),
+  sg("Gambler's Table",'flip-coin','index.icon.png',['action']),
+  sg('Helltaker','helltaker','helltaker.webp',['action']),
+  sg('LORED','lored','index.icon.png',['action']),
+  sg('reincarnage','reincarnage','index.icon.png',['action']),
+  sg('upstream','upstream','UpstreamGame.apple-touch-icon.png',['action']),
+  sg('Cut The Rope Time Travel','ctrtimetravel','ttsplash.webp',['puzzle']),
+  sg('Cut The Rope Experiments','ctrexperiments','ctrex.webp',['puzzle']),
+  sg('Clover Pit','cloverpit','cloverpit.webp',['action']),
+  sg('Bad Parenting','badparenting','badparenting.webp',['action']),
+  sg('Bart Bash','bartbash','bartbash.webp',['action']),
+  sg('Escape Road 2','escaperoad2','escaperoad2.webp',['action']),
+  sg('Escape Road City 2','escaperoadcity2','escaperoadcity2.webp',['sandbox','action']),
+  sg('Bee Swarm Simulator','bss','bss.webp',['sandbox','simulation']),
+  sg('Evolve','evolve','evolved-light.ico',['action']),
+  sg('Space Waves','spacewaves','logo.png',['action']),
+  sg('Shift at Midnight','shiftatmidnight','shiftatmidnight.jpeg',['horror']),
+  sg('Flying Gorilla','flyinggorilla','favicon.png',['action']),
+  sg('Your Only Move Is Hustle','yomihustle','cover.webp',['fighting']),
+  sg('Hollow Knight: Silksong','silksong','silksong.webp',['puzzle','platformer']),
+  sg('Tung Tung Horror','tungtunghorror','tung-sahur-horror_4821.png',['horror']),
+  sg('Hatsune Miku: Project DIVA','hatsunemikuprojectdiva','miku.webp',['rhythm']),
+  sg('Pokemon Scarlet and Violet GBA','pokemonsavgba','pokemon.jpg',['rpg']),
+  sg('Minecraft: Pocket Edition','mcpe','mcpe.webp',['sandbox']),
+  sg('Deadplate','deadplate','favicon.png',['horror']),
+  sg('Dumb Ways to Die 3','dwtd3','dwtd3.webp',['action']),
+  sg('Dumb Ways to Die 2','dwtd2','dumb-ways-to-die-2-the-games.webp',['action']),
+  sg('Dumb Ways to Die 1','dwtd1','dwtd.webp',['action']),
+  sg('Goober Dash','gooberdash','favicon.png',['platformer']),
+  sg('1 Date Danger','1datedanger','1date.webp',['visual novel']),
+  sg('Escape Road','escaperoad','az_logo.png',['action']),
+  sg('The Freak Circus','freakcircus','the-freak-circus-1.png',['horror']),
+  sg('Five Nights at Winstons','fnaw','favicon.ico',['horror']),
+  sg('UNTITLED GOOSE GAME','untitledgoosegame','goose.png',['action']),
+  sg('In Stars and Time','in-stars-and-time','image.webp',['rpg']),
+  sg('Iron Lung','iron-lung','image.webp',['horror']),
+  sg('Anton Blast','antonblast','image.webp',['platformer','action']),
+  sg('Jumbo Mario','jumbo-mario','image.jpg',['platformer']),
+  sg('Peaks of Yore','peaks-of-yore','splash.png',['platformer']),
+  sg('Bacon May Die','baconmaydie','splash.png',['fighting']),
+  sg('Elevator Hitch','elevatorhitch','icon/icon.png',['horror']),
+  sg('Level Devil','leveldevil','favicon.png',['horror','platformer']),
+  sg('Super Liquid Soccer','superliquidsoccer','index.144x144.png',['sports']),
+  sg('ABANDONED','abandoned','abandoned.webp',['horror']),
+  sg('Gorilla Tag','gorillatag','TemplateData/logo.png',['action']),
+  sg('The Kid at the Back','tkatb','web-presplash.jpg',['horror','visual novel']),
+  sg('osu!mania','osumaniaweb','favicon.ico',['rhythm']),
+  sg('osu!','webosu','app.ico',['rhythm']),
+  sg('Ace Attorney Investigations','aceattorneyinvestigations','logo.png',['rpg','visual novel']),
+  sg('Ace Attorney: Trials and Tribulations','aceattorneytnt','logo.png',['rpg','visual novel']),
+  sg('Ace Attorney: Justice for All','aceattorneyjusticeforall','logo.png',['rpg','visual novel']),
+  sg('Ace Attorney: Apollo Justice','aceattorneyapollojustice','logo.png',['rpg','visual novel']),
+  sg('Deltatraveler','deltatraveler','logo.jpg',['rpg']),
+  sg('Apes VS Helium','apesvshelium','apesvshelium.webp',['fighting']),
+  sg('RE:RUN','rerun','logo.jpg',['platformer','action']),
+  sg('Solar Smash','solar-smash','logo.jpg',['sandbox','fighting']),
+  sg('Pizza Tower: Scoutdingo','pizzatowerscoutdingo','favicon.png',['action']),
+  sg('Oneshot','oneshot','images/load/niko-oneshot.gif',['rpg']),
+  sg('Duck Life 8','ducklife8','logo.jpg',['puzzle','platformer']),
+  sg('Customer Support','customersupport','cus.jpg',['horror']),
+  sg('Celeste','celestefull','logo.jpg',['platformer']),
+  sg('Baldurs Gate 2','baldurs-gate-2','baldursgate2.webp',['rpg']),
+  sg('Fears to Fathom: Home Alone','fearstofathom','logo.jpg',['horror']),
+  sg('Famidash D-Sides (Geometry Dash)','famidashdsides','logo.jpg',['platformer']),
+  sg('Famidash C-Sides (Geometry Dash)','famidashcsides','logo.jpg',['platformer']),
+  sg('Famidash B-Sides (Geometry Dash)','famidashbsides','logo.jpg',['platformer']),
+  sg('Famidash (Geometry Dash)','famidash','logo.jpg',['platformer']),
+  sg('Portal','portal','portal.jpeg',['puzzle']),
+  sg('Granny 3','granny3','logo.jpg',['horror']),
+  sg('Granny 2','granny2','logo.jpg',['horror']),
+  sg('Black Navy War 2','blacknavywar2','blacknavywar2.webp',['action']),
+  sg('They Are Coming','theyarecoming','theyarecoming.webp',['action']),
+  sg('Schoolboy Runaway','schoolboyrunaway','schoolboyrunaway.webp',['platformer']),
+  sg('Pokemon Yellow','pokemonyellow','pokemon-yellow---button-1558057648010.webp',['rpg']),
+  sg('Pokemon Unbound','pokemonunbound','pokemon-unbound.jpg',['rpg']),
+  sg('Pokemon Stadium','pokemonstadium','pokemonstadium.jpeg',['rpg']),
+  sg('Pokemon Emerald Crest','pokemonemeraldcrest','pokemonemerald-sq-1644346782465.webp',['rpg']),
+  sg('Pokemon HeartGold','pokemonheartgold','heart.jpg',['rpg']),
+  sg('Pokemon SoulSilver','pokemonsoulsilver','pokemon-soulsilver-version_cmaq.600.webp',['rpg']),
+  sg('Pokemon Snap','pokemonsnap','pokemonsnap.jpeg',['rpg']),
+  sg('Pokemon Silver','pokemonsilver','pokemon-silver---button-1558057647925.jpg',['rpg']),
+  sg('Pokemon Sapphire','pokemonsapphire','pokemonsapphire.jpg',['rpg']),
+  sg('Pokemon Red','pokemonred','pokemonred.jpg',['rpg']),
+  sg('Pokemon Platinum','pokemonplatinum','pokemonplatinum.jpeg',['rpg']),
+  sg('Pokemon Mystery Dungeon','pokemonmysterydungeon','pokemonmysterydungeon.png',['rpg']),
+  sg('Pokemon Diamond','pokemondiamond','logo.avif',['rpg']),
+  sg('Pokemon LeafGreen','pokemonleafgreen','leafgreen.jpeg',['rpg']),
+  sg('Pokemon Gold','pokemongold','pokemongold.jpg',['rpg']),
+  sg('Pokemon FireRed','pokemonfirered','pokemonfirered.jpg',['rpg']),
+  sg('Pokemon Emerald','pokemonemerald','pokemonemerald-sq-1644346782465.webp',['rpg']),
+  sg('Pokemon Crystal','pokemoncrystal','pokemoncrystal-1639519080473.webp',['rpg']),
+  sg('wipEout','wipegame','cover.webp',['racing']),
+  sg('Traffic Jam 3D','trafficjam3d','cover.jpeg',['racing']),
+  sg('Super Smash Flash 2','supersmashflash2','cover.jpg',['fighting']),
+  sg('Stick War','stickwar','cover.jpeg',['action']),
+  sg('SONIC.EXE','sonic.exe','cover.jpg',['platformer']),
+  sg('Penrose','penrose','assets/icons/android-icon-144x144.png',['puzzle']),
+  sg('Mortal Kombat 3','mk3','cover.jpg',['fighting']),
+  sg('Cooking Mama 2','cookingmama2','cookingmama2-1669747571380.resized.jpg',['sandbox','simulation']),
+  sg('Cooking Mama','cookingmama','cookingmama-1652736908091.webp',['sandbox','simulation']),
+  sg('Cave Story','cavestory','cover.webp',['platformer']),
+  sg('Agario Lite','agariolite','cover.png',['action']),
+  sg('Achilles','achilles','cover.jpg',['fighting']),
+  sg('Jedi Knight: Dark Forces II','openjkdf2','jkdf.jpeg',['rpg']),
+  sg('Super Mario Construct','supermarioconstruct','icons/loading-logo.png',['platformer']),
+  sg('Processor Tycoon','processortycoon','proctyc.png',['sandbox','simulation']),
+  sg('Vex X3M 2','vex-x3m2','vexx3m2.jpg',['platformer']),
+  sg('Vex X3M','vex-x3m','vexx3m.jpg',['platformer']),
+  sg('Vex Challenges','vex-challenges','vexchal.jpeg',['platformer']),
+  sg('Plants vs. Zombies 2: Gardenless','pvzge','pvz.png',['strategy']),
+  sg('Moto X3M 3','motox3m3','moto-x3m3.avif',['racing']),
+  sg('Idle Dice','idledice','assets/img/smallicon/smallIcon72.png',['sandbox']),
+  sg('Jackpot Crash Course','jackpot-crash-course','rip.png',['action']),
+  sg('MY BOYFRIEND','myboyfriend','cover.png',['action']),
+  sg('Rot In Paradise','rotinparadise','rip.png',['horror']),
+  sg('Married In Red','marriedinred','mir.png',['action']),
+  sg('BFB 5B','bfb5b','bfb5b.jpg',['action']),
+  sg('Vex 8','vex-8','v8.jpeg',['platformer']),
+  sg('Indian Truck Driving Simulator','indian-truck','itds.png',['racing','sandbox']),
+  sg('Mad Shark','mad-shark','ms.jpg',['action']),
+  sg('Minesweeper Plus','minesweeperplus','mp.jpeg',['puzzle','sandbox']),
+  sg('Tattletail','tattletail','tattletail.jpg',['horror']),
+  sg('Succubox','succubox','succubox.ico',['action']),
+  sg('Punch-Out!!','punchout','punchout.jpg',['fighting']),
+  sg('PaRappa the Rapper','parappatherapper','ptr.jpeg',['rhythm']),
+  sg('Legend of Zelda','legendofzelda','loz.jpg',['rpg']),
+  sg('The Impossible Quiz 2','theimpossiblequiz2','the-impossible-quiz-2.avif',['puzzle']),
+  sg('Tanks','tanks','logo.jpeg',['action']),
+  sg('Super Mario Flash 2','supermarioflash2','smf2.jpg',['platformer']),
+  sg('Super Mario Flash','supermarioflash','smf.png',['platformer']),
+  sg('Stick RPG','stickrpg','srpg.webp',['rpg']),
+  sg('Red Ball 2','redball2','rb2.png',['sports']),
+  sg('Portal 2D','portal2d','p2d.jpg',['puzzle']),
+  sg('Interactive Buddy','interactivebuddy','ib.jpeg',['action']),
+  sg('Fancy Pants Adventures 3','fancypantsadventure3','fp3.avif',['platformer','action']),
+  sg('Factory Balls 4','factoryballs4','fb4.png',['sandbox']),
+  sg('Factory Balls 3','factoryballs3','fb3.jpg',['sandbox']),
+  sg('Factory Balls 2','factoryballs2','fb2.png',['sandbox']),
+  sg('Earn to Die 2','earntodie2','image.png',['platformer']),
+  sg('American Racing 2','americanracing2','images.jpeg',['racing']),
+  sg('American Racing','americanracing1','american-racing.jpg',['racing']),
+  sg('Achievement Unlocked 3','achievementunlocked3','cover.png',['platformer']),
+  sg("Conway's Game Of Life",'life','logo.jpg',['puzzle']),
+  sg('Milk inside a bag of milk inside a bag of milk','miabomiabom','logo.webp',['horror']),
+  sg('Milk outside a bag of milk outside a bag of milk','moabomoabom','logo.webp',['horror']),
+  sg('Jelly Drift','jelly-drift','jd.png',['racing']),
+  sg('Taisei Project','talsei','scythe.webp',['shooter']),
+  sg('Factorish','factorish','image.png',['sandbox']),
+  sg('Football Bros','footballbros','assets/favicon.png',['sports']),
+  sg('Love Angel Syndrome','loveangelsyndrome','las.jpeg',['action']),
+  sg('Tower Game','tower-game','assets/block-rope.png',['action']),
+  sg('UNDERRUN','underrun','logo.png',['platformer']),
+  sg('Stack Bounce','stackbounce','sb.jpeg',['puzzle']),
+  sg('Learn to Fly 3','fly3','cover.png',['platformer']),
+  sg('Papers, Please','papersplease','logo.png',['puzzle']),
+  sg('Ballistic Chickens','ballisticchickens','logo.png',['action']),
+  sg('FIRST KISS AT A SPOOKY SOIREE','spookysoiree','fkaass.png',['horror']),
+  sg('BIOTOMATA','biotomata','favicon.ico',['action']),
+  sg('Lo-Fi Room','lofi-room','lfr.jpeg',['action']),
+  sg('Basketball FRVR','basketball-frvr','unnamed.png',['sports']),
+  sg('Bridge Race','bridge-race','unnamed (1).png',['racing']),
+  sg('NGU Idle','nguidle','nguidle.png',['sandbox']),
+  sg('Cold Front','coldfront','img/weather/snow.png',['horror']),
+  sg('slowroads','slowroads','icon.svg',['racing']),
+  sg('Rhythm Heaven','rhythmheaven','rh.jpeg',['rhythm']),
+  sg('JellyTruck','jellytruck','assets/truck/truck2_icon.png',['racing']),
+  sg('Friday Night Funkin: VS Tricky','fnf-tricky','logo.png',['rhythm','fighting']),
+  sg('Friday Night Funkin: VS Sky','fnf-sky','logo.png',['rhythm','fighting']),
+  sg('Friday Night Funkin: Mid-fight Masses','fnf-sarventes','logo.png',['rhythm','fighting']),
+  sg('Friday Night Funkin: Neo','fnf-neo','logo.png',['rhythm']),
+  sg('Friday Night Funkin: X Miku','fnf-miku','logo.png',['rhythm']),
+  sg('Friday Night Funkin: Vs Hex','fnf-hex','logo.png',['rhythm','fighting']),
+  sg('Friday Night Funkin: B-Sides','fnf-bside','logo.png',['rhythm']),
+  sg('Friday Night Funkin: VS Whitty','fnf-whitty','logo.png',['rhythm','fighting']),
+  sg('Amanda the Adventurer','amanda-the-adventurer','logo.jpg',['horror','action']),
+  sg('Papa Louie 2','papalouie2','logo.png',['platformer']),
+  sg('Papa Louie 3','papalouie3','logo.jpg',['platformer']),
+  sg('Cactus McCoy 2','cactusmccoy2','logo.jpg',['platformer']),
+  sg('Cactus McCoy','cactusmccoy','logo.webp',['platformer']),
+  sg("Kingsley's Customer Palooza",'customerpalooza','logo.jpg',['action']),
+  sg('Guppy Guard Express','guppyguardexpress','logo.jpg',['action']),
+  sg('JackSmith','jacksmith','logo.webp',['rpg']),
+
+  // ── NEW SELVOMEZT GAMES (+100) ─────────────────────────────────────────
+  sg('Super Hexagon','superhexagon','logo.jpg',['rhythm','action']),
+  sg('Getting Over It Web','gettingoveritw','logo.png',['platformer']),
+  sg('Brotato','brotato','logo.jpg',['action','shooter']),
+  sg('Vampire Survivors','vampiresurvivors','logo.jpg',['action']),
+  sg('Pizza Tower','pizzatower','logo.jpg',['platformer','action']),
+  sg('Neon White','neonwhite','logo.jpg',['shooter','platformer']),
+  sg('Cruelty Squad','crueltysquad','logo.png',['shooter','action']),
+  sg('Katana ZERO','katamazero','logo.jpg',['action','platformer']),
+  sg('OMORI','omori','logo.jpg',['rpg','horror']),
+  sg('OFF RPG','offrpg','logo.png',['rpg']),
+  sg('Yume Nikki','yumenikki','logo.png',['rpg','horror']),
+  sg('Ao Oni','aooni','logo.jpg',['horror']),
+  sg('Space Funeral','spacefuneral','logo.png',['rpg']),
+  sg('Ib','ib-game','logo.jpg',['horror','puzzle']),
+  sg('Witch House','witchhouse','logo.jpg',['horror','rpg']),
+  sg('Space Channel 5','spacechannel5','logo.png',['rhythm']),
+  sg('Jet Set Radio','jetsetradio','logo.jpg',['action','platformer']),
+  sg('Crazy Taxi','crazytaxi','logo.jpg',['racing','action']),
+  sg('Crazy Taxi 2','crazytaxi2','logo.jpg',['racing','action']),
+  sg('Skate 3 Web','skate3web','logo.jpg',['sports']),
+  sg('Tony Hawk Underground','thug','logo.jpg',['sports','platformer']),
+  sg('SSX Tricky','ssxtricky','logo.jpg',['sports','racing']),
+  sg('Coolmathgames Chess','cmchess','logo.png',['strategy','puzzle']),
+  sg('Coolmathgames Checkers','cmcheckers','logo.png',['strategy','puzzle']),
+  sg('Backgammon','backgammon','logo.png',['strategy','puzzle']),
+  sg('Mahjong','mahjong','logo.png',['puzzle']),
+  sg('Solitaire','solitaire','logo.png',['puzzle']),
+  sg('Spider Solitaire','spidersolitaire','logo.png',['puzzle']),
+  sg('FreeCell','freecell','logo.png',['puzzle']),
+  sg('Minesweeper Classic','minesweeper-classic','logo.png',['puzzle']),
+  sg('Sudoku','sudoku','logo.png',['puzzle']),
+  sg('Nonogram','nonogram','logo.png',['puzzle']),
+  sg('Picross','picross','logo.png',['puzzle']),
+  sg('Cross Stitch','crossstitch','logo.png',['puzzle']),
+  sg('Hexanaut.io','hexanautio','logo.png',['strategy','action']),
+  sg('Warzone.io','warzoneio','logo.png',['strategy','action']),
+  sg('Zombs Royale','zombsroyale','logo.png',['shooter','action']),
+  sg('Defly.io','deflyio','logo.png',['action','shooter']),
+  sg('Bonk.io','bonkio','logo.png',['action']),
+  sg('Kirka.io','kirkaio','logo.png',['shooter','action']),
+  sg('Bloxd.io','bloxdio','logo.png',['sandbox']),
+  sg('Gartic Phone','garticphone','logo.png',['action']),
+  sg('The Floor is Lava','floorlava','logo.png',['platformer']),
+  sg('Jump King','jumpking','logo.jpg',['platformer']),
+  sg('Getting Over It Tribute','goitribute','logo.jpg',['platformer']),
+  sg('Corgi Golf','corgigolf','logo.png',['sports','puzzle']),
+  sg('Putt Party','puttparty','logo.png',['sports','puzzle']),
+  sg('Golf It','golfit','logo.jpg',['sports']),
+  sg('Golf With Your Friends','golfwyf','logo.jpg',['sports']),
+  sg('Croquet','croquet','logo.png',['sports']),
+  sg('Rocket League Sideswipe Web','rlsideweb','logo.png',['sports','action']),
+  sg('Stumble Guys Web','stumbleguys','logo.jpg',['action','platformer']),
+  sg('Fall Guys Web','fallguys','logo.jpg',['action','platformer']),
+  sg('Gang Beasts Web','gangbeasts','logo.jpg',['fighting','action']),
+  sg('Stickfight Web','stickfight','logo.png',['fighting','action']),
+  sg('SpaceChem','spacechem','logo.jpg',['puzzle','strategy']),
+  sg('Opus Magnum','opusmagnum','logo.jpg',['puzzle','strategy']),
+  sg('TIS-100','tis100','logo.jpg',['puzzle','strategy']),
+  sg('Shenzhen I/O','shenzhenio','logo.jpg',['puzzle','strategy']),
+  sg('Hacknet','hacknet','logo.png',['puzzle','strategy']),
+  sg('Uplink Hacker','uplinkhacker','logo.jpg',['strategy']),
+  sg('Duskers','duskers','logo.jpg',['strategy','horror']),
+  sg('Void Bastards','voidbastards','logo.jpg',['shooter','strategy']),
+  sg('Turnip Boy Commits Tax Evasion','turnipboy','logo.jpg',['action','rpg']),
+  sg('Chicory: A Colorful Tale','chicory','logo.jpg',['rpg','puzzle']),
+  sg('Hades Web','hadesweb','logo.jpg',['action','rpg']),
+  sg('Dead Cells Web','deadcells','logo.jpg',['action','platformer']),
+  sg('Rogue Legacy 2','roguelegacy2','logo.jpg',['platformer','rpg']),
+  sg('Spelunky Web','spelunkyweb','logo.jpg',['platformer','action']),
+  sg('Enter the Gungeon','enterthegungeonweb','logo.jpg',['shooter','action']),
+  sg('Nuclear Throne','nuclearthrone','logo.jpg',['shooter','action']),
+  sg('Risk of Rain Web','riskofrain','logo.jpg',['action','platformer']),
+  sg('20 Minutes Till Dawn','20mintilldawn','logo.jpg',['shooter','action']),
+  sg('Shotgun Roulette','shotgunroulette','logo.jpg',['action']),
+  sg('Who Is He','whoishe','logo.jpg',['puzzle','horror']),
+  sg('I am an Impostor','iamimpostor','logo.jpg',['action']),
+  sg('Henry Stickmin Collection','henrystickmin','logo.jpg',['action','puzzle']),
+  sg('There Is No Game','thereisnog','logo.jpg',['puzzle']),
+  sg('Getting Over It Anniversary','goianniv','logo.jpg',['platformer']),
+  sg('Only Up!','onlyup','logo.jpg',['platformer']),
+  sg('Pogostuck','pogostuck','logo.jpg',['platformer']),
+  sg('Flicker Web','flickerweb','logo.jpg',['horror']),
+  sg('Five Nights at Freddy\'s 3','fnaf3','logo.jpg',['horror']),
+  sg('Five Nights at Freddy\'s 4','fnaf4','logo.jpg',['horror']),
+  sg('Five Nights at Freddy\'s Sister Location','fnafsl','logo.jpg',['horror']),
+  sg('Fnaf Security Breach Web','fnafsb','logo.jpg',['horror','action']),
+  sg('Poppy Playtime Ch1','poppych1','logo.jpg',['horror','puzzle']),
+  sg('Poppy Playtime Ch2','poppych2','logo.jpg',['horror','puzzle']),
+  sg('Bendy and the Ink Machine','batim','logo.jpg',['horror','platformer']),
+  sg('Soma Web','somaweb','logo.jpg',['horror']),
+  sg('Subnautica Web','subnauticaweb','logo.jpg',['sandbox','horror']),
+  sg('The Forest Web','forestweb','logo.jpg',['sandbox','horror']),
+  sg('Green Hell Web','greenhellweb','logo.jpg',['sandbox','horror']),
+  sg('Stranded Deep Web','strandeddeep','logo.jpg',['sandbox','action']),
+  sg('Astroneer Web','astroneer','logo.jpg',['sandbox']),
+  sg('No Man\'s Sky Web','nomanssky','logo.jpg',['sandbox','rpg']),
+  sg('Planet Crafter','planetcrafter','logo.jpg',['sandbox']),
+  sg('Surviving Mars','survivingmars','logo.jpg',['strategy','sandbox']),
+  sg('Frostpunk Web','frostpunkweb','logo.jpg',['strategy']),
+  sg('This War of Mine','thiswarofmine','logo.jpg',['strategy','horror']),
+  sg('Darkwood Web','darkwood','logo.jpg',['horror','strategy']),
+  sg('Don\'t Starve Web','dontstarve','logo.jpg',['sandbox','horror']),
+  sg('Don\'t Starve Together Web','dontstarvetogether','logo.jpg',['sandbox','horror']),
+];
+
+let activeTag='all', activeSrc='all';
+
+function setTag(btn){
+  document.querySelectorAll('.ftag').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeTag=btn.dataset.tag;
+  render();
+}
+function setSrc(btn){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeSrc=btn.dataset.src;
+  render();
+}
+
+function getFiltered(){
+  const q=document.getElementById('q').value.toLowerCase().trim();
+  const sort=document.getElementById('sortSel').value;
+  let list=GAMES.filter(g=>{
+    const nm=g.n.toLowerCase();
+    const matchQ=!q||nm.includes(q)||g.t.some(t=>t.includes(q));
+    const matchT=activeTag==='all'||g.t.includes(activeTag);
+    const matchS=activeSrc==='all'||g.s===activeSrc;
+    return matchQ&&matchT&&matchS;
+  });
+  if(sort==='az') list.sort((a,b)=>a.n.localeCompare(b.n));
+  else if(sort==='za') list.sort((a,b)=>b.n.localeCompare(a.n));
+  else if(sort==='src') list.sort((a,b)=>a.s.localeCompare(b.s)||a.n.localeCompare(b.n));
+  return list;
+}
+
+function srcBadge(s){ return s==='cheesy'?'🧀 Cheesy':'⚡ Selvo'; }
+
+function render(){
+  const list=getFiltered();
+  const grid=document.getElementById('grid');
+  const total=GAMES.length;
+  document.getElementById('rc').textContent=`Showing ${list.length} of ${total} games`;
+  if(!list.length){ grid.innerHTML='<div class="no-results">😢 No games found. Try a different search!</div>'; return; }
+  grid.innerHTML=list.map(g=>{
+    const tagsHtml=g.t.slice(0,3).map(t=>`<span class="ctag">${t}</span>`).join('');
+    const esc=s=>String(s).replace(/'/g,'&apos;').replace(/"/g,'&quot;');
+    return `<div class="card" onclick="openGame('${esc(g.u)}','${esc(g.n)}')">
+      <img class="card-thumb" src="${esc(g.i)}" alt="${esc(g.n)}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22115%22%3E%3Crect fill=%22%23111%22 width=%22180%22 height=%22115%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23ff3c00%22 font-size=%2228%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🎮%3C/text%3E%3C/svg%3E'">
+      <span class="card-src">${srcBadge(g.s)}</span>
+      <div class="card-body">
+        <div class="card-name">${g.n}</div>
+        <div class="card-tags">${tagsHtml}</div>
+      </div>
+      <div class="play-row">▶ Play Now</div>
+    </div>`;
+  }).join('');
+}
+
+function openGame(url,title){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-frame').src=url;
+  document.getElementById('modal-ext').href=url;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-frame').src='';
+  document.body.style.overflow='';
+}
+
+function fullscreenFrame(){
+  const f=document.getElementById('modal-frame');
+  if(f.requestFullscreen) f.requestFullscreen();
+  else if(f.webkitRequestFullscreen) f.webkitRequestFullscreen();
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
